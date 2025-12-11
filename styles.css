@@ -1,0 +1,1183 @@
+/* Updated styles.css — исправленные моменты:
+   - унифицированы имена тем: data-theme="light" / data-theme="dark" (соответствует script.js)
+   - убраны дубли и лишние правила (.page-overlay, .faq-answer и т.д.)
+   - улучшена совместимость: заменён color-mix -> простая hover-стилизация
+   - добавлен корректный box-sizing на html
+   - сохранена ваша структура и все правки для мобильного меню / модала
+*/
+
+/* Box sizing base */
+html { box-sizing: border-box; }
+* { box-sizing: inherit; }
+
+/* === переменные (оставлены ваши) === */
+:root{
+  --header-h: 76px;
+  --max-width: 1100px;
+
+  /* Transition */
+  --theme-transition: 0.4s ease;
+
+  /* Default placeholders (overridden by theme blocks) */
+  --header-bg: rgba(0,0,0,0.10);
+  --header-border: rgba(255,255,255,0.06);
+
+  /* Section variables (placeholders) */
+  --hero-bg: #0D0D0D;
+  --hero-text: #FFFFFF;
+
+  --projects-bg: #023020;
+  --projects-text: #E8F5E9;
+
+  --logos-bg: #1A237E;
+  --logos-text: #E3F2FD;
+
+  --about-bg: #4A148C;
+  --about-text: #F3E5F5;
+
+  --contacts-bg: #B71C1C;
+  --contacts-text: #FFEBEE;
+
+  /* Cards: softer dark */
+  --card-bg: #0f1113;
+  --card-bg-accent: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+  --card-text: #ffffff;
+  --card-border: rgba(255,255,255,0.06);
+  --card-shadow: 0 8px 24px rgba(2,6,23,0.08);
+
+  /* Header foreground default (used for nav/icons) */
+  --header-foreground: #111111;
+
+  /* Card buttons defaults */
+  --card-btn-bg: rgba(255,255,255,0.06);
+  --card-btn-color: #ffffff;
+  --card-btn-border: rgba(255,255,255,0.08);
+  --card-btn-shadow: 0 10px 30px rgba(2,6,23,0.12);
+
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Light theme (matches script.js 'light') ---------- */
+:root[data-theme="light"]{
+  --theme-transition: 0.4s ease;
+  --header-bg: rgba(255,255,255,0.10);
+  --header-border: rgba(0,0,0,0.06);
+  --header-foreground: #0b0b0b;
+
+  --hero-bg: #0D0D0D;
+  --hero-text: #FFFFFF;
+
+  --projects-bg: #023020;
+  --projects-text: #E8F5E9;
+
+  --logos-bg: #1A237E;
+  --logos-text: #E3F2FD;
+
+  --about-bg: #4A148C;
+  --about-text: #F3E5F5;
+
+  --contacts-bg: #B71C1C;
+  --contacts-text: #FFEBEE;
+
+  --card-bg: #0f1113;
+  --card-border: rgba(0,0,0,0.06);
+  --card-shadow: 0 8px 24px rgba(2,6,23,0.08);
+
+  /* button adjustments on light theme */
+  --card-btn-bg: rgba(255,255,255,0.08);
+  --card-btn-color: #0b0b0b;
+  --card-btn-border: rgba(0,0,0,0.12);
+  --card-btn-shadow: 0 12px 36px rgba(2,6,23,0.10);
+}
+
+/* ---------- Dark theme (matches script.js 'dark') ---------- */
+:root[data-theme="dark"]{
+  --theme-transition: 0.4s ease;
+  --header-bg: rgba(15,15,15,0.6);
+  --header-border: rgba(255,255,255,0.05);
+  --header-foreground: #ffffff;
+
+  --hero-bg: #101010;
+  --hero-text: #F5F5F5;
+
+  --projects-bg: #00563F;
+  --projects-text: #C8E6C9;
+
+  --logos-bg: #0D1B4C;
+  --logos-text: #BBDEFB;
+
+  --about-bg: #2E004F;
+  --about-text: #E1BEE7;
+
+  --contacts-bg: #400000;
+  --contacts-text: #FFCDD2;
+
+  --card-bg: #0f1113;
+  --card-border: rgba(255,255,255,0.06);
+  --card-shadow: 0 8px 24px rgba(2,6,23,0.08);
+
+  /* button adjustments on dark theme */
+  --card-btn-bg: rgba(255,255,255,0.08);
+  --card-btn-color: #0b0b0b;
+  --card-btn-border: rgba(0,0,0,0.12);
+  --card-btn-shadow: 0 12px 36px rgba(2,6,23,0.14);
+}
+
+/* ---------- Base / Reset ---------- */
+html,body{height:100%}
+body{
+  margin:0;
+  background: var(--hero-bg); /* fallback */
+  color: var(--hero-text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-size:16px;
+  line-height:1.45;
+  transition: background var(--theme-transition), color var(--theme-transition);
+}
+.wrap{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+.wrap.narrow{max-width:980px}
+
+/* ---------- Header (glass) ---------- */
+.site-header{
+  position:fixed;top:0;left:0;right:0;height:var(--header-h);z-index:120;
+  display:flex;align-items:center;background:var(--header-bg);
+  backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+  border-bottom:1px solid var(--header-border);
+  transition: background var(--theme-transition), border-color var(--theme-transition);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;width:100%}
+.left{display:flex;align-items:center;gap:12px}
+.bubble{
+  width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--header-bg);border:1px solid var(--header-border);
+}
+.bubble-initial{font-weight:800;color:var(--header-foreground);font-size:18px}
+.brand-name{font-weight:800;color:var(--header-foreground)}
+.brand-sub{font-size:12px;color:var(--header-foreground)}
+
+/* ---------- Nav & controls ---------- */
+.nav.desktop{
+  display:flex;
+  gap:12px;
+  margin-left:12px;
+  align-items:center;
+}
+.nav.desktop a{
+  color: var(--header-foreground);
+  text-decoration:none;
+  padding:8px 10px;
+  border-radius:8px;
+  font-weight:700;
+  transition: background var(--theme-transition), color var(--theme-transition);
+}
+/* simpler hover that works cross-browser */
+.nav.desktop a:hover{
+  background: rgba(255,255,255,0.03);
+}
+
+/* Controls (theme toggle + burger) */
+.controls{display:flex;align-items:center;gap:10px;z-index:130}
+.theme-toggle{
+  display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;
+  background:transparent;border:1px solid var(--header-border);cursor:pointer;font-weight:800;
+  color:var(--header-foreground);
+  transition: background var(--theme-transition), color var(--theme-transition), transform .12s ease;
+  z-index:130;
+}
+.theme-toggle .theme-icon{ width:18px;height:18px;border-radius:50%;background:var(--header-foreground); display:inline-block; transition: background var(--theme-transition); }
+.theme-label{font-size:13px;color:var(--header-foreground);}
+
+/* Burger button - visible on mobile (media query below) */
+.burger{
+  display:none;
+  width:44px;height:44px;border-radius:8px;border:1px solid var(--header-border);
+  background:transparent;align-items:center;justify-content:center;cursor:pointer;
+  z-index:130;
+}
+.burger-lines{width:18px;height:2px;background:var(--header-foreground);position:relative;display:block;transition:background var(--theme-transition);}
+.burger-lines::before,.burger-lines::after{content:"";position:absolute;left:0;width:100%;height:2px;background:var(--header-foreground);transition:background var(--theme-transition);}
+.burger-lines::before{top:-6px}.burger-lines::after{top:6px}
+
+/* ---------- Mobile menu (slide from right) + overlay ---------- */
+.mobile-menu{
+  position:fixed;
+  top:0;
+  right:0;
+  bottom:0;
+  width:320px;
+  max-width:80%;
+  background: var(--header-bg);
+  transform: translateX(100%);
+  transition: transform .28s cubic-bezier(.2,.9,.2,1), background var(--theme-transition);
+  z-index:140;
+  padding: calc(var(--header-h) + 18px) 18px 24px 18px; /* leave header height space */
+  box-shadow: -24px 0 60px rgba(2,6,23,0.28);
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  border-left:1px solid var(--header-border);
+}
+.mobile-menu.open{
+  transform: translateX(0);
+}
+
+/* overlay covering rest of page (created/toggled by JS) */
+.page-overlay{
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,0.36);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index:135; /* below menu (140) and above content (e.g., main) */
+  opacity:0;
+  pointer-events:none;
+  transition: opacity .22s ease;
+}
+.page-overlay.visible{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* Mobile menu links */
+.mobile-nav{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.mobile-link{font-size:18px;color:var(--header-foreground);text-decoration:none;padding:12px;border-radius:8px;}
+
+/* ---------- Main + sections ---------- */
+.site-main{
+  padding-top:var(--header-h);
+  scroll-snap-type: y mandatory;
+  overflow-y: auto;
+  min-height:calc(100vh - var(--header-h));
+}
+
+/* full-screen sections */
+.full-section{
+  min-height: calc(100vh - var(--header-h));
+  display:flex;align-items:center;justify-content:center;
+  scroll-snap-align:start;
+  padding:28px 0;
+  transition: background var(--theme-transition), color var(--theme-transition);
+}
+
+/* apply vars to classes */
+.section.hero, .section-hero, .section-hero[data-section="1"] { background: var(--hero-bg); color: var(--hero-text); }
+.section.projects, .section-beige { background: var(--projects-bg); color: var(--projects-text); }
+.section.logos, .section-white { background: var(--logos-bg); color: var(--logos-text); }
+.section.about, .section-neutral { background: var(--about-bg); color: var(--about-text); }
+.section.contacts, .section-hero.section-5 { background: var(--contacts-bg); color: var(--contacts-text); }
+
+/* layout inside sections */
+.section-inner{width:100%}
+.section-inner.wrap{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.section-inner.wrap.narrow{flex-direction:column;align-items:flex-start}
+
+/* hero */
+.hero-title{font-size:44px;margin:0;font-weight:900;letter-spacing:-0.6px}
+.hero-sub{margin:14px 0 20px;color:inherit;opacity:0.96}
+
+/* ---------- Carousel styles (unchanged, inherits colors) ---------- */
+.banner-carousel{
+  position:relative;
+  width:100%;
+  max-width:520px;
+  min-width:260px;
+  border-radius:14px;
+  overflow:hidden;
+  touch-action:none;
+  -webkit-user-select:none;
+  user-select:none;
+  margin-left:auto;
+  margin-right:auto;
+}
+.carousel-track{display:flex;transition:transform .36s cubic-bezier(.2,.9,.2,1);will-change:transform;}
+.carousel-slide{min-width:100%;flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:0 14px;box-sizing:border-box;}
+.banner{width:100%;height:200px;border-radius:12px;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:14px;position:relative;overflow:hidden;}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.45) 100%);pointer-events:none;}
+.banner-caption{position:relative;z-index:2;color:#fff;padding:8px 12px;border-radius:8px;font-weight:700;font-size:14px;background:rgba(0,0,0,0.45);}
+
+.carousel-btn{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:12px;border:none;background:rgba(0,0,0,0.48);color:#fff;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3;transition:background .18s ease, transform .12s ease;}
+.carousel-btn:hover{ transform: translateY(-50%) scale(1.03); background:rgba(0,0,0,0.6); }
+.carousel-btn.prev{ left:10px; } .carousel-btn.next{ right:10px; }
+
+.carousel-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;display:flex;gap:8px;z-index:4;}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.45);border:none;cursor:pointer;padding:0;}
+.dot[aria-selected="true"]{ background:#fff; transform:scale(1.05); }
+
+/* ---------- Cards / Projects / Logos ---------- */
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%}
+.project-card{border-radius:12px;overflow:hidden;background: linear-gradient(180deg, var(--card-bg) 0%, rgba(10,10,12,1) 100%);color: var(--card-text);border: 1px solid var(--card-border);box-shadow: var(--card-shadow);transition:transform .14s ease, box-shadow .14s ease;}
+.project-card:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(2,6,23,0.12); }
+.project-card img{width:100%;height:160px;object-fit:cover;display:block;background: #111}
+.project-card h3, .project-card p, .project-card a{color:inherit}
+.proj-body{padding:14px}
+.proj-actions{display:flex;gap:8px;margin-top:10px}
+
+/* Logos/grid */
+.logos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.logo-item{padding:14px;text-align:center;border-radius:12px;background: linear-gradient(180deg, var(--card-bg) 0%, rgba(10,10,12,1) 100%);color: var(--card-text);border: 1px solid var(--card-border);transition:transform .14s ease, box-shadow .14s ease;box-shadow: var(--card-shadow);}
+.logo-item img{width:100%;height:110px;object-fit:contain;border-radius:8px;background:transparent}
+.logo-item figcaption{color:inherit;margin-top:8px;font-weight:700}
+.logo-item:hover{transform:translateY(-6px) scale(1.02); box-shadow: 0 18px 40px rgba(2,6,23,0.12);}
+
+/* About / skills */
+.about-grid{display:grid;grid-template-columns:1fr 320px;gap:18px;width:100%}
+.about-card, .skills-card{padding:18px;border-radius:12px;background: linear-gradient(180deg, var(--card-bg) 0%, rgba(10,10,12,1) 100%);color: var(--card-text);border: 1px solid var(--card-border);box-shadow: var(--card-shadow);}
+.skills-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:8px 0 0}
+.skills-list li{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.04);font-weight:700;color:var(--card-text)}
+
+.contacts-right{display:flex;gap:12px;flex-wrap:wrap}
+.contact-pill{display:inline-block;padding:12px 16px;border-radius:999px;background: linear-gradient(180deg, var(--card-bg) 0%, rgba(10,10,12,1) 100%);color: var(--card-text);border:1px solid var(--card-border);text-decoration:none;font-weight:800;}
+
+/* Footer */
+.site-footer{padding:28px 0;border-top:1px solid rgba(0,0,0,0.04)}
+.foot-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+/* Links / focus */
+a, a:link, a:visited { color: inherit; text-decoration: none; outline: none; }
+a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(255,255,255,0.12); }
+a:focus-visible, button:focus-visible { outline: 3px solid rgba(100,150,200,0.28); outline-offset: 3px; border-radius: 6px; }
+
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(8px);transition:opacity .36s ease, transform .36s ease}
+.reveal.is-visible{opacity:1;transform:none}
+
+/* Responsive: show burger on mobile */
+@media (max-width:980px){
+  .nav.desktop{display:none}
+  .burger{display:flex}
+  .header-inner{padding:0 12px}
+  .section-inner.wrap{flex-direction:column;align-items:flex-start}
+  .projects-grid{grid-template-columns:1fr}
+  .logos-grid{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .bubble{width:48px;height:48px}
+  .banner-carousel{max-width:420px}
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+/* ====== Buttons & project card helpers ====== */
+/* Стили кнопок - применяются к .btn и к ссылкам в .proj-actions */
+.proj-actions,
+.project-card .proj-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Базовый вид кнопки */
+.proj-actions a,
+.project-card .proj-actions a,
+.btn,
+.btn.small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  min-height: 40px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .14s ease, box-shadow .18s ease, background var(--theme-transition), color var(--theme-transition), border-color var(--theme-transition);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* Primary (solid) button - используйте класс .primary или .btn.primary */
+.proj-actions a.primary,
+.btn.primary {
+  background: var(--card-btn-bg);
+  color: var(--card-btn-color);
+  border: 1px solid var(--card-btn-border);
+  box-shadow: var(--card-btn-shadow);
+}
+
+/* Ghost / outline button - класс .outline или .btn.outline */
+.proj-actions a.outline,
+.btn.outline {
+  background: transparent;
+  color: var(--card-btn-color);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: none;
+}
+
+/* Hover / focus effects */
+.proj-actions a.primary:hover,
+.btn.primary:hover,
+.proj-actions a.primary:focus-visible,
+.btn.primary:focus-visible {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 18px 48px rgba(2,6,23,0.18);
+  outline: none;
+}
+
+.proj-actions a.outline:hover,
+.btn.outline:hover,
+.proj-actions a.outline:focus-visible,
+.btn.outline:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.10);
+  outline: none;
+}
+
+/* Hero primary sizing */
+.hero .proj-actions a.primary,
+.hero .btn.primary {
+  padding: 12px 18px;
+  font-size: 16px;
+  border-radius: 12px;
+}
+
+.proj-actions a:focus,
+.proj-actions a:focus-visible,
+.btn:focus,
+.btn:focus-visible {
+  outline: 3px solid rgba(100,150,200,0.28);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+@media (max-width:640px){
+  .proj-actions { flex-direction: column; align-items: stretch; }
+  .proj-actions a, .btn, .btn.small { width:100%; padding:12px; font-size:15px; }
+}
+@media (min-width:641px){
+  .proj-actions a, .btn, .btn.small { min-width:140px; }
+}
+
+/* --- карточки: равная высота и вертикальный layout --- */
+.project-card{
+  border-radius:12px;
+  overflow:hidden;
+  background: linear-gradient(180deg, var(--card-bg, #0f1113) 0%, rgba(10,10,12,1) 100%);
+  color: var(--card-text, #fff);
+  border: 1px solid var(--card-border, rgba(255,255,255,0.06));
+  box-shadow: var(--card-shadow, 0 8px 24px rgba(2,6,23,0.08));
+  transition: transform .14s ease, box-shadow .14s ease;
+  display:flex;
+  flex-direction:column;
+  min-height: 360px; /* задаёт одинаковую высоту карточек */
+}
+.project-card:hover{ transform: translateY(-6px); box-shadow: 0 18px 40px rgba(2,6,23,0.12); }
+
+/* изображение фиксированной высоты, закругления */
+.project-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  display:block;
+  border-top-left-radius:12px;
+  border-top-right-radius:12px;
+  background:#111;
+}
+
+/* тело карточки растягивается, чтобы выровнять футеры */
+.proj-body{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between; /* верх и низ равномерно */
+  padding:14px;
+  gap:12px;
+  flex:1;
+}
+
+/* верхняя часть (название/описание) */
+.proj-top h3{margin:0;font-size:18px;font-weight:800}
+.proj-top p{margin:6px 0 0;color:var(--card-text);opacity:0.9;font-size:14px}
+
+/* нижняя часть с ценой и кнопкой */
+.proj-bottom{display:block}
+
+/* выравнивание price и кнопки по горизонтали */
+.price-row{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:12px;
+  margin-top:6px;
+}
+
+/* текущая цена */
+.price-now{
+  font-weight:900;
+  font-size:18px;
+  color: var(--card-text, #fff);
+  padding:6px 10px;
+  border-radius:8px;
+  background: transparent;
+}
+
+/* кнопка "Купить" */
+.buy-btn{
+  background: var(--card-btn-bg, rgba(255,255,255,0.06));
+  color: var(--card-btn-color, #fff);
+  border: 1px solid var(--card-btn-border, rgba(255,255,255,0.08));
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:800;
+  cursor:pointer;
+  transition: transform .12s ease, box-shadow .16s ease, background .18s ease;
+  white-space:nowrap;
+}
+.buy-btn:hover, .buy-btn:focus{ transform: translateY(-3px); box-shadow: 0 16px 40px rgba(2,6,23,0.18); outline:none; }
+
+@media (max-width:640px){
+  .projects-grid{grid-template-columns:1fr;}
+  .price-row{flex-direction:column;align-items:stretch;gap:8px}
+  .buy-btn{width:100%}
+  .project-card{min-height:320px}
+}
+@media (min-width:641px){
+  .projects-grid{grid-template-columns:repeat(3,1fr);gap:18px}
+}
+
+/* ===== FAQ ===== */
+.faq{
+  width:100%;
+  margin-top:12px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.faq-item{
+  background: linear-gradient(180deg, var(--card-bg, #0f1113) 0%, rgba(10,10,12,1) 100%);
+  border:1px solid var(--card-border, rgba(255,255,255,0.06));
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:var(--card-shadow,0 8px 24px rgba(2,6,23,0.08));
+}
+.faq-question{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 16px;
+  background:transparent;
+  border:0;
+  color:var(--card-text, #fff);
+  font-weight:800;
+  text-align:left;
+  cursor:pointer;
+}
+.faq-chevron{
+  display:inline-block;
+  width:12px;
+  height:12px;
+  border-right:2px solid currentColor;
+  border-bottom:2px solid currentColor;
+  transform:rotate(-45deg);
+  transition: transform .20s ease;
+  opacity:0.9;
+}
+.faq-question[aria-expanded="true"] .faq-chevron{ transform:rotate(45deg); }
+
+/* Ответ: padding постоянный, анимируем только max-height */
+.faq-answer{
+  overflow:hidden;
+  max-height:0;
+  padding:0 16px 14px; /* нижний padding постоянный */
+  transition: max-height .30s cubic-bezier(.2,.9,.2,1);
+  color:var(--card-text);
+  font-size:15px;
+  line-height:1.5;
+}
+.faq-answer a{color:inherit;text-decoration:underline}
+@media (max-width:640px){
+  .faq-question{padding:12px}
+  .faq-answer{padding:0 12px 12px}
+}
+
+/* ===== ABOUT ===== */
+.about-section{
+  background: var(--about-bg, #0c0c0c);
+  color: var(--about-text, #fff);
+  border-radius: 12px;
+  padding: 28px;
+}
+.about-content{
+  max-width:920px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  align-items:flex-start;
+}
+.about-content .section-title{margin:0;font-size:24px}
+.lead{margin:0;color:var(--card-text);opacity:0.95;font-size:16px;max-width:720px}
+.about-actions{display:flex;gap:12px;margin-top:12px}
+.btn.primary{
+  background:var(--card-btn-bg, rgba(255,255,255,0.06));
+  color:var(--card-btn-color,#fff);
+  border:1px solid var(--card-btn-border, rgba(255,255,255,0.08));
+  padding:10px 14px;
+  border-radius:10px;
+  font-weight:800;
+  text-decoration:none;
+}
+
+/* Reveal animation compatibility */
+.reveal{opacity:0;transform:translateY(6px);transition:opacity .36s ease, transform .36s ease}
+.reveal.is-visible{opacity:1;transform:none}
+@media (max-width:720px){ .about-content{padding:12px} }
+
+/* ===== Project modal (overlay) ===== */
+/* Overlay (rich "golden" gradient background) */
+
+
+/* Gallery — minimal styles for grid + simple fade-in modal
+   Insert this at the end of styles.css
+*/
+
+/* Grid of thumbnails */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:12px;
+  width:100%;
+  margin-top:12px;
+}
+.gallery-thumb{
+  display:block;
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.06);
+  background:#111;
+  text-decoration:none;
+}
+.gallery-thumb img{
+  display:block;
+  width:100%;
+  height:120px;
+  object-fit:cover;
+  transition:transform .12s ease, opacity .12s ease;
+}
+.gallery-thumb:focus,
+.gallery-thumb:hover{
+  outline: 3px solid rgba(100,150,200,0.12);
+  outline-offset: 3px;
+}
+.gallery-thumb:focus img,
+.gallery-thumb:hover img{
+  transform:scale(1.03);
+}
+
+/* Lightbox overlay (grey / black / white "rich" palette) */
+.lb-overlay{
+  position:fixed;
+  inset:0;
+  z-index:150;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background: rgba(12,12,12,0.86); /* deep dimming */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity:0;
+  pointer-events:none;
+  transition: opacity .20s ease;
+}
+
+/* when open, allow interaction */
+.lb-overlay.open{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* Panel: centered box with neutral/dark background and white caption */
+.lb-panel{
+  max-width:calc(100% - 64px);
+  max-height:calc(100% - 64px);
+  width: min(960px, 92%);
+  background: linear-gradient(180deg, #121212 0%, #0b0b0b 100%);
+  color: #fff;
+  border-radius:12px;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  opacity:0;
+  transform:translateY(6px);
+  transition: opacity .20s ease, transform .20s ease;
+}
+
+/* show panel when overlay open (subtle fade-in) */
+.lb-overlay.open .lb-panel{
+  opacity:1;
+  transform:none;
+}
+
+/* image inside panel */
+.lb-panel .lb-image{
+  width:100%;
+  max-height: calc(100vh - 220px);
+  display:block;
+  border-radius:8px;
+  overflow:hidden;
+  background:#000;
+}
+.lb-panel .lb-image img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  background:#000;
+}
+
+/* caption area */
+.lb-caption{
+  width:100%;
+  color:#fff;
+  font-weight:700;
+  font-size:15px;
+  text-align:center;
+  padding:8px 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+  border-radius:8px;
+}
+
+/* close button */
+.lb-close{
+  position:absolute;
+  top:18px;
+  right:18px;
+  background:rgba(255,255,255,0.06);
+  color:#fff;
+  border:0;
+  padding:8px 10px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:700;
+}
+
+/* small screens: compact */
+@media (max-width:720px){
+  .gallery-thumb img{ height:110px; }
+  .lb-panel{ padding:10px; width: calc(100% - 40px); }
+  .lb-panel .lb-image{ max-height: calc(100vh - 180px); }
+  .lb-caption{ font-size:14px; padding:6px 8px; }
+}
+
+
+/* Добавить в конец styles.css — подпись для лайтбокса (title/desc/price) */
+
+.lb-caption{
+  width:100%;
+  color:#fff;
+  font-weight:700;
+  text-align:center;
+  padding:10px 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+  border-radius:8px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  box-sizing:border-box;
+}
+
+/* отдельные части подписи */
+.lb-caption .lb-title{
+  font-size:16px;
+  line-height:1.2;
+  color:#fff;
+  font-weight:900;
+}
+.lb-caption .lb-sub{
+  font-size:13px;
+  font-weight:600;
+  color:rgba(255,255,255,0.86);
+}
+.lb-caption .lb-price{
+  font-size:15px;
+  font-weight:900;
+  color:#fff;
+  opacity:0.95;
+}
+
+/* немного уменьшим тень и сделаем фон панели строго монохромным */
+.lb-panel{
+  background: linear-gradient(180deg, #1a1a1a 0%, #0c0c0c 100%);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.75);
+}
+
+/* ensure close button contrasts */
+.lb-close{
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  border-radius:8px;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* mobile tweaks */
+@media (max-width:720px){
+  .lb-caption{ padding:8px 10px; gap:4px }
+  .lb-caption .lb-title{ font-size:15px }
+  .lb-caption .lb-sub{ font-size:13px }
+  .lb-caption .lb-price{ font-size:14px }
+}
+
+/* Улучшение качества отображения изображения в лайтбоксе */
+/* Вставьте в конец styles.css */
+
+.lb-overlay{ /* уже есть — оставляем, но добавляем слои для загрузки */
+  /* ...существующие правила... */
+}
+
+/* Контейнер изображения — допускает прокрутку, центрирует содержимое */
+.lb-panel .lb-image{
+  width:100%;
+  max-height: calc(100vh - 220px); /* оставляем место для подписи/кнопок */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:auto; /* позволяет скроллить очень большие изображения на маленьких экранах */
+  background: #000; /* чёрный фон, чтобы не было бликов */
+  border-radius:8px;
+}
+
+/* Само изображение — не растягиваем, используем max-constraints и auto */
+.lb-panel .lb-image img{
+  width: auto !important;
+  height: auto !important;
+  max-width: calc(100% - 24px); /* небольшой отступ от краёв панели */
+  max-height: calc(100vh - 260px);
+  display:block;
+  object-fit: contain;
+  image-rendering: auto; /* не применять пикселизацию */
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Лоадер (показывается поверх панели во время загрузки) */
+.lb-panel .lb-loader{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:48px;height:48px;
+  border-radius:50%;
+  border:4px solid rgba(255,255,255,0.08);
+  border-top-color: rgba(255,255,255,0.34);
+  animation: lb-spin .9s linear infinite;
+  z-index:6;
+  display:none;
+}
+.lb-panel.loading .lb-loader{ display:block; }
+
+/* небольшая анимация для loader */
+@keyframes lb-spin{ from{ transform:translate(-50%,-50%) rotate(0deg) } to{ transform:translate(-50%,-50%) rotate(360deg) } }
+
+/* при открытом overlay показываем панель плавно (сохранив ваши transitions) */
+.lb-overlay.open .lb-panel{ opacity:1; transform:none; }
+
+/* мобильные корректировки — уменьшаем max-height для изображений */
+@media (max-width:720px){
+  .lb-panel .lb-image{ max-height: calc(100vh - 180px); }
+  .lb-panel .lb-image img{ max-height: calc(100vh - 200px); max-width: calc(100% - 20px); }
+}
+
+/* Per-section base color + smooth gradient to next section.
+   Usage: <section class="full-section" data-color="#1a1a1a" data-text="#fff">...</section>
+*/
+
+/* Вставь в конец styles.css — простые, понятные правки:
+   - стили корзины в стиле шапки (glass/header)
+   - защита круга .bubble (SF) от сжатия
+   Ничего не удаляет, только добавляет стили.
+*/
+
+/* --- Cart drawer: в стиле шапки (glass) --- */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 145;
+  background: rgba(0,0,0,0.36);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+}
+.cart-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* drawer: glass фон, border и тень как у шапки */
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 360px;
+  max-width: 92%;
+  z-index: 150;
+  transform: translateX(110%);
+  transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .18s ease;
+  background: var(--header-bg, rgba(255,255,255,0.06));
+  color: var(--header-foreground, inherit);
+  border-left: 1px solid var(--header-border, rgba(0,0,0,0.06));
+  box-shadow: -24px 0 60px rgba(2,6,23,0.28);
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* открытое состояние */
+.cart-drawer.open {
+  transform: translateX(0);
+}
+
+/* header внутри drawer — в стиле шапки */
+.cart-drawer .cart-drawer-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--header-border);
+  background: transparent;
+  color: var(--header-foreground);
+}
+
+/* кнопка закрытия в стиле theme-toggle */
+.cart-drawer .cart-close {
+  background: transparent;
+  border: 1px solid var(--header-border);
+  color: var(--header-foreground);
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+/* содержимое и карточки товаров */
+.cart-drawer .cart-content {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  background: transparent;
+  color: var(--card-text, inherit);
+}
+.cart-drawer .cart-items { display:flex;flex-direction:column;gap:12px;padding:0;margin:0;list-style:none; }
+.cart-drawer .cart-item {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:10px;
+  border-radius:10px;
+  background: linear-gradient(180deg, var(--card-bg, rgba(0,0,0,0.48)) 0%, rgba(0,0,0,0.04) 100%);
+  border: 1px solid var(--card-border, rgba(255,255,255,0.04));
+  box-shadow: var(--card-shadow, 0 8px 24px rgba(2,6,23,0.06));
+}
+
+/* футер корзины */
+.cart-drawer .cart-footer {
+  padding: 12px;
+  border-top: 1px solid var(--header-border);
+  background: transparent;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  color: var(--header-foreground);
+}
+
+/* кнопки в корзине */
+.cart-drawer .btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--card-btn-border, rgba(255,255,255,0.06));
+  cursor: pointer;
+}
+.cart-drawer .btn.primary {
+  background: var(--card-btn-bg);
+  color: var(--card-btn-color);
+  box-shadow: var(--card-btn-shadow);
+  font-weight: 900;
+}
+.cart-drawer .btn.outline { background: transparent; }
+
+/* минимальная адаптивность */
+@media (max-width:640px){
+  .cart-drawer { width: 100%; max-width: 100%; border-radius: 0; }
+}
+
+/* --- Защита пузыря "SF" (bubble) от сжатия --- */
+.site-header .left .bubble,
+.header-inner .left .bubble,
+.left .bubble {
+  flex: 0 0 auto;        /* не сжимается, не растягивается */
+  width: 56px;
+  height: 56px;
+  min-width: 48px;       /* допускается небольшое уменьшение */
+  min-height: 48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* убираем возможность пузыря "съезжать" в строке */
+.site-header .left { gap: 12px; align-items:center; }
+
+/* текст внутри пузыря остаётся читаемым */
+.bubble-initial { font-weight:800; font-size:18px; line-height:1; white-space:nowrap; }
+
+/* бренд может сжиматься, bubble останется целым */
+.site-header .left .brand { flex: 1 1 auto; min-width: 0; }
+
+/* немножко уменьшаем bubble на узких экранах */
+@media (max-width:980px){
+  .site-header .left .bubble { width:48px; height:48px; }
+  .bubble-initial { font-size:16px; }
+}
+
+/* Некритично: если где-то уже есть стили с более высоким приоритетом,
+   добавь !important к ключевым правилам (но лучше не злоупотреблять). */
+
+/* Append to styles.css (restores cart drawer styles with header-like glass look)
+   This file ensures the cart drawer looks like the header/menu and won't disappear.
+   Paste into the end of your styles.css or include as a separate CSS after main styles.
+*/
+
+.cart-overlay { /* overlay */
+  position: fixed;
+  inset: 0;
+  z-index: 145;
+  background: rgba(0,0,0,0.36);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+}
+.cart-overlay.open{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Drawer */
+.cart-drawer, #cartDrawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 360px;
+  max-width: 92%;
+  z-index: 150;
+  transform: translateX(110%);
+  transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .18s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--header-bg, rgba(255,255,255,0.06));
+  color: var(--header-foreground, inherit);
+  border-left: 1px solid var(--header-border, rgba(0,0,0,0.06));
+  box-shadow: -24px 0 60px rgba(2,6,23,0.28);
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+/* opened */
+.cart-drawer.open, #cartDrawer.open { transform: translateX(0); }
+
+/* header */
+.cart-drawer .cart-drawer-header, #cartDrawer .cart-drawer-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--header-border);
+  background: transparent;
+  color: var(--header-foreground);
+}
+
+/* close button */
+.cart-drawer .cart-close, #cartDrawer .cart-close{
+  background: transparent;
+  border: 1px solid var(--header-border);
+  color: var(--header-foreground);
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+/* content */
+.cart-drawer .cart-content, #cartDrawer .cart-content {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  background: transparent;
+  color: var(--card-text, inherit);
+}
+
+/* items */
+.cart-drawer .cart-items, #cartDrawer .cart-items {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:0;
+  margin:0;
+  list-style:none;
+}
+.cart-drawer .cart-item, #cartDrawer .cart-item {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:10px;
+  border-radius:10px;
+  background: linear-gradient(180deg, var(--card-bg, rgba(0,0,0,0.48)) 0%, rgba(0,0,0,0.04) 100%);
+  border: 1px solid var(--card-border, rgba(255,255,255,0.04));
+  box-shadow: var(--card-shadow, 0 8px 24px rgba(2,6,23,0.06));
+}
+
+/* footer */
+.cart-drawer .cart-footer, #cartDrawer .cart-footer {
+  padding: 12px;
+  border-top: 1px solid var(--header-border);
+  background: transparent;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  color: var(--header-foreground);
+}
+
+/* buttons */
+.cart-drawer .btn, #cartDrawer .btn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--card-btn-border, rgba(255,255,255,0.06));
+  cursor: pointer;
+}
+.cart-drawer .btn.primary, #cartDrawer .btn.primary {
+  background: var(--card-btn-bg);
+  color: var(--card-btn-color);
+  box-shadow: var(--card-btn-shadow);
+  font-weight: 900;
+}
+.cart-drawer .btn.outline, #cartDrawer .btn.outline { background: transparent; }
+
+/* responsive */
+@media (max-width:640px){
+  .cart-drawer, #cartDrawer { width: 100%; max-width: 100%; border-radius: 0; }
+}

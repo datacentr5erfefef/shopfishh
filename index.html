@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>shopfish</title>
+  <meta name="description" content="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader" role="banner">
+    <div class="header-inner wrap">
+      <div class="left">
+        <div class="bubble" aria-hidden="true"><span class="bubble-initial">SF</span></div>
+        <div class="brand">
+          <div class="brand-name">shopfish</div>
+          <div class="brand-sub">Рыбья кожа • Эталон элиты</div>
+        </div>
+      </div>
+
+      <nav class="nav desktop" aria-label="Основная навигация">
+        <a href="#hero">Главная</a>
+        <a href="#projects">Каталог</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#logos">FAQ</a>
+        <a href="#about">О нас</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="controls">
+        <button id="themeToggle" class="theme-toggle" aria-pressed="false" title="Переключить тему">
+          <span class="theme-icon" aria-hidden="true"></span>
+          <span class="theme-label">Ночь</span>
+        </button>
+
+        <button id="burgerBtn" class="burger" aria-expanded="false" aria-controls="mobileMenu" title="Открыть меню">
+          <span class="burger-lines" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+    <div class="mobile-inner">
+      <nav class="mobile-nav" aria-label="Мобильная навигация">
+        <a class="mobile-link" href="#hero">Главная</a>
+        <a class="mobile-link" href="#projects">Каталог</a>
+        <a class="mobile-link" href="#gallery">Галерея</a>
+        <a class="mobile-link" href="#logos">Логотипы</a>
+        <a class="mobile-link" href="#about">О нас</a>
+        <a class="mobile-link" href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main" class="site-main">
+    <!-- 1. HERO -->
+    <section id="hero" class="full-section section-hero" data-section="1">
+      <div class="section-inner wrap">
+        <div class="hero-left reveal">
+          <h1 class="hero-title">shopfish</h1>
+          <p class="hero-sub">Создаем - Одежду, аксессуары из рыбьей кожи.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#projects">Посмотреть каталог</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROJECTS (beige) -->
+    <section id="projects" class="full-section section-beige" data-section="2">
+      <div class="section-inner wrap narrow">
+        <h2 class="section-title reveal">Каталог</h2>
+        <p class="section-desc reveal">Создаем уникальные куртки и обувь из натуральной рыбьей чешуи - эксклюзивный стиль и высокое качество.</p>
+
+        <div class="projects-grid">
+
+          <article class="project-card reveal" data-id="1">
+            <img src="./photo_2025-12-09_22-00-20.jpg" alt="Картины и панно" loading="lazy">
+            <div class="proj-body">
+              <div class="proj-top">
+                <h3>Картины и панно</h3>
+                <p>Уникальные декоративные изделия для дома, выполненные из рыбьей кожи.</p>
+              </div>
+
+              <div class="proj-bottom">
+                <div class="price-row">
+                  <div class="price-now">₽12 900</div>
+                  <button class="btn buy-btn" data-title="Картины и панно">Купить</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-id="2">
+            <img src="./photo_2025-12-09_22-00-25.jpg" alt="Украшения" loading="lazy">
+            <div class="proj-body">
+              <div class="proj-top">
+                <h3>Украшения — броши и подвески</h3>
+                <p>Изысканные аксессуары, созданные из ценной рыбьей кожи.</p>
+              </div>
+
+              <div class="proj-bottom">
+                <div class="price-row">
+                  <div class="price-now">₽9 900</div>
+                  <button class="btn buy-btn" data-title="Украшения — броши и подвески">Купить</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-id="5">
+            <img src="./photo_2025-12-09_22-00-31.jpg" alt="Сумки" loading="lazy">
+            <div class="proj-body">
+              <div class="proj-top">
+                <h3>Сумки</h3>
+                <p>Функциональные и современные сумки и рюкзаки для динамичной жизни.</p>
+              </div>
+
+              <div class="proj-bottom">
+                <div class="price-row">
+                  <div class="price-now">₽15 900</div>
+                  <button class="btn buy-btn" data-title="Сумки">Купить</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-id="6">
+            <img src="./photo_2025-12-09_22-00-34.jpg" alt="Салфетка" loading="lazy">
+            <div class="proj-body">
+              <div class="proj-top">
+                <h3>Салфетка из кожи кальмара</h3>
+                <p>Мягкая, тонкая и лёгкая, как шёлк.</p>
+              </div>
+
+              <div class="proj-bottom">
+                <div class="price-row">
+                  <div class="price-now">₽8 800</div>
+                  <button class="btn buy-btn" data-title="Салфетка из кожи кальмара">Купить</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-id="7">
+            <img src="./photo_2025-12-09_22-00-45.jpg" alt="Аксессуары для обуви" loading="lazy">
+            <div class="proj-body">
+              <div class="proj-top">
+                <h3>Аксессуары для обуви</h3>
+                <p>Декоративные и защитные элементы из рыбьей кожи для вашей обуви.</p>
+              </div>
+
+              <div class="proj-bottom">
+                <div class="price-row">
+                  <div class="price-now">₽7 400</div>
+                  <button class="btn buy-btn" data-title="Аксессуары для обуви">Купить</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-id="8">
+            <img src="./remen.jpg" alt="Ремни" loading="lazy">
+            <div class="proj-body">
+              <div class="proj-top">
+                <h3>Ремни из рыбьей кожи</h3>
+                <p>Стильные и прочные ремни для ежедневной носки. Акцент на элегантности.</p>
+              </div>
+
+              <div class="proj-bottom">
+                <div class="price-row">
+                  <div class="price-now">₽3 200</div>
+                  <button class="btn buy-btn" data-title="Ремни из рыбьей кожи">Купить</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: GALLERY -->
+   <section id="gallery" class="full-section section-gallery" data-section="3">
+  <div class="section-inner wrap narrow">
+    <h2 class="section-title reveal">Галерея</h2>
+    <p class="section-desc reveal">Фотографии наших изделий и работ. Нажмите на миниатюру, чтобы увеличить.</p>
+
+    <div class="gallery-grid reveal" id="galleryGrid" aria-live="polite">
+      <!-- Используем те же изображения, что и в каталоге (пример) -->
+      <a href="#" class="gallery-thumb" data-large="./photo_2025-12-09_22-00-20.jpg" aria-label="Картины и панно">
+        <img src="./photo_2025-12-09_22-00-20.jpg" alt="Картины и панно" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./photo_2025-12-09_22-00-25.jpg" aria-label="Украшения — броши и подвески">
+        <img src="./photo_2025-12-09_22-00-25.jpg" alt="Украшения — броши и подвески" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./photo_2025-12-09_22-00-31.jpg" aria-label="Сумки">
+        <img src="./photo_2025-12-09_22-00-31.jpg" alt="Сумки" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./photo_2025-12-09_22-00-34.jpg" aria-label="Салфетка из кожи кальмара">
+        <img src="./photo_2025-12-09_22-00-34.jpg" alt="Салфетка из кожи кальмара" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./photo_2025-12-09_22-00-45.jpg" aria-label="Аксессуары для обуви">
+        <img src="./photo_2025-12-09_22-00-45.jpg" alt="Аксессуары для обуви" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./remen.jpg" aria-label="Ремни из рыбьей кожи">
+        <img src="./remen.jpg" alt="Ремни из рыбьей кожи" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./kartina.jpg" aria-label="Картина — панно">
+        <img src="./kartina.jpg" alt="Картина — панно" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./kartina1.jpg" aria-label="Картина 1">
+        <img src="./kartina1.jpg" alt="Картина 1" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./kartina2.jpg" aria-label="Картина 2">
+        <img src="./kartina2.jpg" alt="Картина 2" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./kartina3.jpg" aria-label="Картина 3">
+        <img src="./kartina3.jpg" alt="Картина 3" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./kartina4.jpg" aria-label="Картина 4">
+        <img src="./kartina4.jpg" alt="Картина 4" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./kartina5.jpg" aria-label="Картина 5">
+        <img src="./kartina5.jpg" alt="Картина 5" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./kartina6.jpg" aria-label="Картина 6">
+        <img src="./kartina6.jpg" alt="Картина 6" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./kartina7.jpg" aria-label="Картина 7">
+        <img src="./kartina7.jpg" alt="Картина 7" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./kartina8.jpg" aria-label="Картина 8">
+        <img src="./kartina8.jpg" alt="Картина 8" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./kartina9.jpg" aria-label="Картина 9">
+        <img src="./kartina9.jpg" alt="Картина 9" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./kartina10.jpg" aria-label="Картина 10">
+        <img src="./kartina10.jpg" alt="Картина 10" loading="lazy">
+      </a>
+
+      <a href="#" class="gallery-thumb" data-large="./kartina11.jpg" aria-label="Картина 11">
+        <img src="./kartina11.jpg" alt="Картина 11" loading="lazy">
+      </a>
+    </div>
+  </div>
+</section>
+
+    <!-- 3/4. FAQ (заменяет лого-блок). Одна открытая запись одновременно. -->
+    <section id="logos" class="full-section section-white" data-section="4">
+      <div class="section-inner wrap">
+        <h2 class="section-title reveal">Часто задаваемые вопросы</h2>
+        
+
+        <div class="faq" id="faq">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Как сделать заказ?
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" hidden>
+              Вы можете нажать кнопку «Купить» рядом с товаром — мы свяжемся с вами в WhatsApp для уточнения размеров и доставки. Также можно написать нам напрямую на <a href="mailto:webstudioing@gmail.com">webstudioing@gmail.com</a>.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Какие материалы вы используете?
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" hidden>
+              Основной материал — натуральная рыба-кожа и отборная натуральная кожа. Каждый материал проходит проверку на прочность и качество отделки.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Есть ли оптовые условия?
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" hidden>
+              Да, работаем с оптовыми заказами. Условия обсуждаются индивидуально в зависимости от объёма. Напишите нам в мессенджер, и мы пришлём прайс и условия.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Какие сроки изготовления?
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" hidden>
+              Типичные сроки изготовления — 3–14 рабочих дней в зависимости от сложности и наличия материалов. Для опта сроки обсуждаем отдельно.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              Можно ли заказать индивидуальный дизайн?
+              <span class="faq-chevron" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" hidden>
+              Да, делаем индивидуальные заказы и мелкие тиражи. Обсуждаем детали и эскизы в переписке — пришлите ваши пожелания.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4/5. ABOUT (обновлённый, без статистики) -->
+    <section id="about" class="full-section section-neutral" data-section="5">
+      <div class="section-inner wrap narrow about-section">
+        <div class="about-content">
+          <h2 class="section-title reveal">О нас</h2>
+
+          <p class="lead reveal">Мы — мастерская, объединяющая традиционное ремесло и современный дизайн. Создаём обувь, аксессуары и предметы интерьера из рыбьей кожи и натуральных материалов, уделяя внимание каждой детали.</p>
+
+          <div class="about-actions reveal">
+            <a class="btn primary" href="#contacts">Связаться</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5/6. CONTACTS (same style as hero/dark) -->
+    <section id="contacts" class="full-section section-hero section-5" data-section="6">
+      <div class="section-inner wrap">
+        <div class="contacts-left reveal">
+          <h2 class="section-title">Контакты</h2>
+          <p class="section-desc">Хочешь заказать продукцию ? Пиши в люббом удобном мессенджере.</p>
+        </div>
+        <div class="contacts-right reveal">
+          <a class="contact-pill" href="" target="_blank" rel="noopener">Telegram</a>
+          <a class="contact-pill" href="" target="_blank" rel="noopener">Instagram</a>
+          <a class="contact-pill" href="https://mail.google.com/mail/?view=cm&fs=1&to=paid.shopfish@mail.ru">Email</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+ <footer class="site-footer">
+  <div class="wrap narrow foot-inner">
+    <small>Сделано в <span id="year"></span> web.studio.ing</small>
+  </div>
+</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
